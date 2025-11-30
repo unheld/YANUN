@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glyph Loop Engine</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.154.0/build/three.module.js"
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <div id="app-container">
+        <!-- Sidebar (Edit View) -->
+        <div id="edit-view">
+
+            <div id="edit-viewp">
+
+                <h2>nunya</h2>
+                <button id="btn-random-patch" disabled>Randomize Patch</button>
+
+                <div class="side-controls">
+                    <div class="control-row">
+                        <button id="btn-test-sound" disabled>�-</button>
+                        <button id="btn-global-random" disabled>�s,</button>
+                        <button id="btn-bass-only">Bass</button>
+                    </div>
+
+
+
+
+
+
+
+
+
+                    <div class="side-group">
+                        <div class="scale-control">
+                            <select id="scale-root"></select>
+                            <label for="scale-root">Root</label>
+                        </div>
+                        <div class="scale-control">
+                            <select id="scale-octave"></select>
+                            <label for="scale-octave">Octave</label>
+                        </div>
+                        <div class="scale-control">
+                            <select id="scale-type"></select>
+                            <label for="scale-type">Scale</label>
+                        </div>
+                    </div>
+
+                    <div class="control-row progression-row">
+                        <input type="checkbox" id="progression-mode"
+                            style="width: 20px; height: 20px; margin: 0; cursor: pointer; -webkit-appearance: checkbox; appearance: checkbox;">
+                        <label for="progression-mode"
+                            style="margin: 0; cursor: pointer; font-size: 10px;">Progression</label>
+                        <select id="progression-speed"
+                            style="width: 40px; height: 20px; font-size: 10px; margin-left: 5px;">
+                            <option value="8">8</option>
+                            <option value="16" selected>16</option>
+                            <option value="32">32</option>
+                        </select> Bars
+                    </div>
+                    <div class="side-group">
+                        <div class="loop-control">
+                            <label for="loop-bpm">BPM</label>
+                            <div class="loop-bpm-controls">
+                                <input type="range" id="loop-bpm" min="20" max="10000" value="120" step="1">
+                                <input type="number" id="loop-bpm-number" min="20" max="10000" value="120" step="1"
+                                    inputmode="numeric" title="Type a BPM">
+                            </div>
+                        </div>
+                        <div class="loop-control">
+
+                            <input type="range" id="loop-swing" min="0" max="50" value="0">
+                            <label for="loop-swing">Swing</label>
+                            <span id="loop-swing-value">0%</span>
+                        </div>
+                        <div class="loop-control">
+                            <input type="range" id="variation-amount" min="0" max="100" value="50">
+                            <label for="variation-amount">Var</label>
+                            <span id="variation-amount-value">50%</span>
+                        </div>
+                    </div>
+
+
+                    <div class="loop-control">
+                        <input type="range" id="loop-beats" min="1" max="16" value="4">
+                        <span id="loop-beats-value">4</span> Bars
+                    </div>
+
+                </div>
+                <div class="side-group">
+
+
+
+                </div>
+
+                <div class="control-row">
+                    <div class="dropdown">
+                        <button id="btn-add-glyph" class="dropdown-btn" disabled>+</button>
+                        <div id="glyph-menu" class="dropdown-content">
+                            <a href="#" data-template="kick">Kick</a>
+                            <a href="#" data-template="snare">Snare</a>
+                            <a href="#" data-template="hat">Hat</a>
+                            <a href="#" data-template="bass">Bass</a>
+                            <a href="#" data-template="pad">Pad</a>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+
+
+
+            <div id="edit-content"></div>
+        </div>
+
+        <!-- Main Content (Play View) -->
+        <div id="main-content">
+            <canvas id="light-field-canvas"></canvas>
+            <canvas id="play-canvas"></canvas>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="core/main.js"></script>
+</body>
+
+</html>
